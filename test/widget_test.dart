@@ -10,7 +10,8 @@ import 'package:lumenrift_flutter/kit/controls/action_button.dart';
 import 'package:lumenrift_flutter/kit/controls/virtual_stick.dart';
 import 'package:lumenrift_flutter/platform/audio/audio_manifest.dart';
 import 'package:lumenrift_flutter/shell/catalog_page.dart';
-import 'package:lumenrift_flutter/theme/lumen_palette.dart';
+import 'package:lumenrift_flutter/games/rift/rift_theme.dart';
+import 'package:lumenrift_flutter/theme/lumen_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_harness.dart';
@@ -47,14 +48,14 @@ void main() {
     final context = tester.element(find.text('Probe'));
     final theme = Theme.of(context);
     expect(theme.brightness, Brightness.light);
-    expect(theme.scaffoldBackgroundColor, LumenPalette.paper);
+    expect(theme.scaffoldBackgroundColor, LumenShell.light.surface);
     expect(
       tester.widget<Text>(find.text('Probe')).style?.color,
-      LumenPalette.inkText,
+      LumenShell.light.onSurface,
     );
     expect(
       tester.widget<Text>(find.text('Probe summary')).style?.color,
-      LumenPalette.inkMist,
+      LumenShell.light.caption,
     );
     expect(
       tester
@@ -79,14 +80,14 @@ void main() {
 
     final theme = Theme.of(tester.element(find.text('Probe')));
     expect(theme.brightness, Brightness.dark);
-    expect(theme.scaffoldBackgroundColor, LumenPalette.ink);
+    expect(theme.scaffoldBackgroundColor, LumenShell.dark.surface);
     expect(
       tester.widget<Text>(find.text('Probe')).style?.color,
-      LumenPalette.parchment,
+      LumenShell.dark.onSurface,
     );
     expect(
       tester.widget<Text>(find.text('Probe summary')).style?.color,
-      LumenPalette.mist,
+      LumenShell.dark.caption,
     );
   });
 
@@ -113,7 +114,7 @@ void main() {
     expect(dependencies.settings.themeMode, 'dark');
     expect(
       Theme.of(tester.element(find.text('外观'))).scaffoldBackgroundColor,
-      LumenPalette.ink,
+      LumenShell.dark.surface,
     );
 
     await tester.tap(find.text('浅色'));
@@ -170,6 +171,9 @@ void main() {
         home: Center(
           child: VirtualStick(
             label: '移动',
+            plate: const Color(0x14000000),
+            stroke: const Color(0xFF000000),
+            knob: const Color(0xFF000000),
             onChanged: (value) => latest = value,
           ),
         ),
@@ -196,6 +200,8 @@ void main() {
         home: Center(
           child: ActionButton(
             label: '跳',
+            fill: const Color(0xFF000000),
+            foreground: const Color(0xFFFFFFFF),
             onPressStart: () => events.add('down'),
             onPressEnd: () => events.add('up'),
             onPressed: () => events.add('tap'),
@@ -229,6 +235,17 @@ void main() {
 
     expect(find.text('进入光隙'), findsNothing);
     expect(find.text('流萤 0'), findsOneWidget);
+    expect(
+      tester
+          .widget<Scaffold>(
+            find.ancestor(
+              of: find.text('流萤 0'),
+              matching: find.byType(Scaffold),
+            ),
+          )
+          .backgroundColor,
+      RiftTheme.canvas,
+    );
   });
 }
 
@@ -244,6 +261,12 @@ class _ProbeGame implements GameModule {
 
   @override
   AudioManifest get audio => const AudioManifest();
+
+  @override
+  GameStage get stage => const GameStage(
+    background: Color(0xFF000000),
+    foreground: Color(0xFFFFFFFF),
+  );
 
   @override
   Widget build(BuildContext context, GameSession session) {

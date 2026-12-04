@@ -48,7 +48,7 @@ class _EmptyCatalog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final text = LumenText.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -58,22 +58,13 @@ class _EmptyCatalog extends StatelessWidget {
             Text(
               l10n.catalogEmptyTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: scheme.onSurface,
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
+              style: text.display,
             ),
             const SizedBox(height: 16),
             Text(
               l10n.catalogEmptyBody,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: scheme.onSurfaceVariant,
-                fontSize: 16,
-                height: 1.4,
-              ),
+              style: text.body,
             ),
           ],
         ),
@@ -90,7 +81,7 @@ class _GameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final text = LumenText.of(context);
     final colors = LumenColors.of(context);
     return Material(
       color: colors.card,
@@ -111,24 +102,9 @@ class _GameTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  module.title,
-                  style: TextStyle(
-                    color: scheme.onSurface,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
-                ),
+                Text(module.title, style: text.title),
                 const SizedBox(height: 8),
-                Text(
-                  module.summary,
-                  style: TextStyle(
-                    color: scheme.onSurfaceVariant,
-                    fontSize: 14,
-                    height: 1.4,
-                  ),
-                ),
+                Text(module.summary, style: text.detail),
               ],
             ),
           ),

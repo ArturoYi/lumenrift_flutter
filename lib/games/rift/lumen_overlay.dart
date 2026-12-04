@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../theme/lumen_palette.dart';
+import 'rift_theme.dart';
 import 'lumenrift_game.dart';
 
 /// 叠在「光隙」画面上的界面：标题、局内分数和结算。
@@ -39,7 +39,7 @@ class _Veil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: LumenPalette.inkVeil,
+      color: RiftTheme.veil,
       child: Center(
         child: Padding(padding: const EdgeInsets.all(32), child: child),
       ),
@@ -58,26 +58,18 @@ class _Title extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text(
-          '光隙',
-          style: TextStyle(
-            color: LumenPalette.parchment,
-            fontSize: 40,
-            fontWeight: FontWeight.w700,
-            height: 1.1,
-          ),
-        ),
+        const Text('光隙', style: RiftTheme.display),
         const SizedBox(height: 16),
         const Text(
           '穿过光隙，接住流萤，躲开裂隙。',
           textAlign: TextAlign.center,
-          style: TextStyle(color: LumenPalette.mist, fontSize: 16, height: 1.4),
+          style: RiftTheme.body,
         ),
         const SizedBox(height: 8),
         const Text(
           '拖动，或使用方向键 / WASD',
           textAlign: TextAlign.center,
-          style: TextStyle(color: LumenPalette.mist, fontSize: 13, height: 1.4),
+          style: RiftTheme.hint,
         ),
         const SizedBox(height: 32),
         _AmberButton(label: '进入光隙', onPressed: onStart),
@@ -105,15 +97,7 @@ class _Hud extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '流萤 $score',
-                style: const TextStyle(
-                  color: LumenPalette.parchment,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
-                  height: 1,
-                ),
-              ),
+              Text('流萤 $score', style: RiftTheme.score),
               const Spacer(),
               Semantics(
                 label: '光核 $lives',
@@ -126,9 +110,7 @@ class _Hud extends StatelessWidget {
                         margin: EdgeInsets.only(left: i == 0 ? 0 : 8),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: i < lives
-                              ? LumenPalette.amber
-                              : LumenPalette.amber.withValues(alpha: 0.24),
+                          color: i < lives ? RiftTheme.core : RiftTheme.lifeOff,
                         ),
                       ),
                   ],
@@ -154,25 +136,9 @@ class _GameOver extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text(
-          '光隙闭合',
-          style: TextStyle(
-            color: LumenPalette.parchment,
-            fontSize: 32,
-            fontWeight: FontWeight.w700,
-            height: 1.1,
-          ),
-        ),
+        const Text('光隙闭合', style: RiftTheme.headline),
         const SizedBox(height: 16),
-        Text(
-          '流萤 $score',
-          style: const TextStyle(
-            color: LumenPalette.amber,
-            fontSize: 40,
-            fontWeight: FontWeight.w700,
-            height: 1,
-          ),
-        ),
+        Text('流萤 $score', style: RiftTheme.result),
         const SizedBox(height: 32),
         _AmberButton(label: '再入光隙', onPressed: onRestart),
       ],
@@ -180,7 +146,7 @@ class _GameOver extends StatelessWidget {
   }
 }
 
-/// 琥珀底主按钮，最小高度 48，便于触控。
+/// 舞台上的琥珀主按钮。样式来自 [RiftTheme.button]。
 class _AmberButton extends StatelessWidget {
   const _AmberButton({required this.label, required this.onPressed});
 
@@ -190,14 +156,7 @@ class _AmberButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: LumenPalette.amber,
-        foregroundColor: LumenPalette.inkText,
-        minimumSize: const Size(160, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      ),
+      style: RiftTheme.button,
       onPressed: onPressed,
       child: Text(label),
     );

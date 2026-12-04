@@ -5,7 +5,7 @@ import 'package:flame/events.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../theme/lumen_palette.dart';
+import 'rift_theme.dart';
 import '../engine.dart';
 import 'components/drift_shard.dart';
 import 'components/lumen_core.dart';
@@ -54,9 +54,9 @@ class LumenriftGame extends FlameGame
   double _riftIn = 1.5;
   bool _disposed = false;
 
-  /// 画布清屏色，与壳的墨底一致。
+  /// 画布清屏色。使用「光隙」自己的舞台色。
   @override
-  Color backgroundColor() => LumenPalette.ink;
+  Color backgroundColor() => RiftTheme.canvas;
 
   /// 画面原点在左上角。先放背景，再放光核。
   @override

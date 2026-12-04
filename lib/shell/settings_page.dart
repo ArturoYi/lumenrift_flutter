@@ -2,6 +2,7 @@ import 'package:lumenrift_flutter/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_scope.dart';
+import '../app/lumen_theme.dart';
 
 /// 外观、语言、音量和震动设置。
 ///
@@ -17,11 +18,7 @@ class SettingsPage extends StatelessWidget {
       listenable: settings,
       builder: (context, _) {
         final l10n = AppLocalizations.of(context);
-        final section = TextStyle(
-          color: Theme.of(context).colorScheme.onSurface,
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        );
+        final section = LumenText.of(context).section;
         return Scaffold(
           appBar: AppBar(title: Text(l10n.settings)),
           body: ListView(
@@ -167,13 +164,7 @@ class _VolumeSlider extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        Text(
-          label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 14,
-          ),
-        ),
+        Text(label, style: LumenText.of(context).detail),
         Slider(value: value, onChanged: onChanged),
       ],
     );

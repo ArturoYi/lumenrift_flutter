@@ -6,6 +6,7 @@ import '../game_module.dart';
 import '../game_session.dart';
 import 'lumen_overlay.dart';
 import 'lumenrift_game.dart';
+import 'rift_theme.dart';
 
 /// 「光隙」：接住流萤、躲开裂隙的一局。
 ///
@@ -21,6 +22,11 @@ class RiftModule implements GameModule {
 
   @override
   String get summary => '穿过光隙，接住流萤，躲开裂隙。';
+
+  /// 墨底舞台。不跟随应用的浅色或深色。
+  @override
+  GameStage get stage =>
+      const GameStage(background: RiftTheme.canvas, foreground: RiftTheme.text);
 
   /// 空清单。预载阶段不会访问资源包。
   @override

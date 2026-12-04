@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 
-import '../../../theme/lumen_palette.dart';
+import '../rift_theme.dart';
 import '../lumenrift_game.dart';
 
 /// 玩家操纵的光核。
@@ -82,13 +82,13 @@ class LumenCore extends PositionComponent with HasGameReference<LumenriftGame> {
       center,
       radius * 1.85,
       Paint()
-        ..color = LumenPalette.halo
+        ..color = RiftTheme.glow
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
     );
     canvas.drawCircle(
       center,
       radius,
-      Paint()..color = blinking ? LumenPalette.amberSoft : LumenPalette.amber,
+      Paint()..color = blinking ? RiftTheme.coreSoft : RiftTheme.core,
     );
   }
 }

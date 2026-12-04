@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 
-import '../../../theme/lumen_palette.dart';
+import '../rift_theme.dart';
 import '../lumenrift_game.dart';
 
 /// 流萤或裂隙。两者都沿 [velocity] 直线移动。
@@ -65,19 +65,19 @@ class DriftShard extends PositionComponent
         center,
         radius,
         Paint()
-          ..color = LumenPalette.amberDeep
+          ..color = RiftTheme.stroke
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3,
       );
       canvas.drawCircle(
         center,
         radius * 0.45,
-        Paint()..color = LumenPalette.amberDeep.withValues(alpha: 0.45),
+        Paint()..color = RiftTheme.riftFill,
       );
       return;
     }
 
-    canvas.drawCircle(center, radius * 1.8, Paint()..color = LumenPalette.halo);
-    canvas.drawCircle(center, radius, Paint()..color = LumenPalette.amberSoft);
+    canvas.drawCircle(center, radius * 1.8, Paint()..color = RiftTheme.glow);
+    canvas.drawCircle(center, radius, Paint()..color = RiftTheme.coreSoft);
   }
 }

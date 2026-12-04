@@ -1,23 +1,34 @@
 import 'package:flutter/widgets.dart';
 
-import '../../theme/lumen_palette.dart';
-
 /// 方向圆盘。把拖动变成 -1 到 1 的向量，本身不播放声音。
 ///
 /// 手指相对圆心的位移会先限制在半径内。位移短于 [deadZone]
 /// （相对半径的比例）时，旋钮回到圆心并回调 [Offset.zero]。
 /// 松手和手势取消同样归零。[label] 只提供给无障碍语义，不画在圆盘上。
+/// [plate]、[stroke] 和 [knob] 由使用它的游戏传入，控件本身不带颜色。
 class VirtualStick extends StatefulWidget {
   const VirtualStick({
     super.key,
     required this.label,
     required this.onChanged,
+    required this.plate,
+    required this.stroke,
+    required this.knob,
     this.diameter = 128,
     this.deadZone = 0.12,
   });
 
   /// 无障碍标签。
   final String label;
+
+  /// 圆盘底色。
+  final Color plate;
+
+  /// 圆盘描边。
+  final Color stroke;
+
+  /// 旋钮颜色。
+  final Color knob;
 
   /// 当前方向。分量在 -1 到 1，右和下为正。归零表示没有方向。
   final ValueChanged<Offset> onChanged;
@@ -81,19 +92,19 @@ class _VirtualStickState extends State<VirtualStick> {
               DecoratedBox(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: LumenPalette.amber.withValues(alpha: 0.08),
-                  border: Border.all(color: LumenPalette.amberDeep, width: 2),
+                  color: widget.plate,
+                  border: Border.all(color: widget.stroke, width: 2),
                 ),
                 child: SizedBox.square(dimension: widget.diameter),
               ),
               Transform.translate(
                 offset: _knob,
-                child: const DecoratedBox(
+                child: DecoratedBox(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: LumenPalette.amber,
+                    color: widget.knob,
                   ),
-                  child: SizedBox.square(dimension: 48),
+                  child: const SizedBox.square(dimension: 48),
                 ),
               ),
             ],

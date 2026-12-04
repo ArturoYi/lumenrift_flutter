@@ -3,17 +3,17 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_scope.dart';
+import '../app/lumen_theme.dart';
 import '../games/game_module.dart';
 import '../games/game_session.dart';
 import '../platform/audio/audio_bus.dart';
-import '../theme/lumen_palette.dart';
 
 /// 一局游戏的页面。
 ///
 /// 按 [gameId] 查找模块，打开它的 [AudioScope] 并预载清单。
 /// 预载完成前显示加载文案；目录中没有该 id 时显示缺失文案。
 /// 离开页面时释放这次访问，即使预载尚未完成。
-/// 加载和缺失跟随当前主题。游戏本身画在墨色画布上，不随浅色主题变亮。
+/// 加载和缺失跟随应用主题。游戏进行时铺该游戏自己的舞台，不随浅色变亮。
 class PlayPage extends StatefulWidget {
   const PlayPage({super.key, required this.gameId});
 
@@ -94,10 +94,12 @@ class _PlayPageState extends State<PlayPage> {
       );
     }
 
-    final playing = module != null && _ready && scope != null;
     final onSurface = Theme.of(context).colorScheme.onSurface;
+    final stage = module != null && _ready && scope != null
+        ? module.stage
+        : null;
     return Scaffold(
-      backgroundColor: playing ? LumenPalette.ink : null,
+      backgroundColor: stage?.background,
       body: Stack(
         children: [
           Positioned.fill(child: body),
@@ -107,7 +109,7 @@ class _PlayPageState extends State<PlayPage> {
             child: SafeArea(
               child: IconButton(
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                color: playing ? LumenPalette.parchment : onSurface,
+                color: stage?.foreground ?? onSurface,
                 onPressed: _exit,
                 icon: const Icon(Icons.arrow_back),
               ),
@@ -133,11 +135,7 @@ class _Message extends StatelessWidget {
         child: Text(
           text,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
+          style: LumenText.of(context).title,
         ),
       ),
     );

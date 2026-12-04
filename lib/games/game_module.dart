@@ -3,6 +3,22 @@ import 'package:flutter/widgets.dart';
 import '../platform/audio/audio_manifest.dart';
 import 'game_session.dart';
 
+/// 一款游戏进行中的舞台。只有一套，不跟随应用的浅色或深色。
+///
+/// 游玩页用 [background] 铺底，返回键用 [foreground]。
+/// 游戏内部的其它颜色由该游戏自己定义。
+@immutable
+class GameStage {
+  /// 舞台底色 [background]，其上的返回键颜色 [foreground]。
+  const GameStage({required this.background, required this.foreground});
+
+  /// 铺满游玩页的底色。
+  final Color background;
+
+  /// 返回键在舞台上的颜色。
+  final Color foreground;
+}
+
 /// 合集中的一款游戏。
 ///
 /// 壳只依赖本接口。需要逐帧画面时，游戏在自己的目录导入
@@ -16,6 +32,9 @@ abstract interface class GameModule {
 
   /// 目录卡片上的一句简介。
   String get summary;
+
+  /// 进行中的舞台。只有一套，不跟随应用明暗。
+  GameStage get stage;
 
   /// 进入游戏前要预载的音频。没有资源时返回空清单。
   AudioManifest get audio;

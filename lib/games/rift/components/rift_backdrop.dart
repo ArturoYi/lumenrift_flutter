@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 
-import '../../../theme/lumen_palette.dart';
+import '../rift_theme.dart';
 import '../lumenrift_game.dart';
 
 /// 背景上缓慢摆动的琥珀细线，不参与碰撞。
@@ -12,7 +12,7 @@ import '../lumenrift_game.dart';
 class RiftBackdrop extends Component with HasGameReference<LumenriftGame> {
   double _time = 0;
   final Paint _paint = Paint()
-    ..color = LumenPalette.riftLine
+    ..color = RiftTheme.rift
     ..strokeWidth = 1;
 
   @override

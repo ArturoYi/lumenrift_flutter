@@ -1,16 +1,17 @@
 import 'package:flutter/widgets.dart';
 
-import '../../theme/lumen_palette.dart';
-
 /// 可按住的动作键。报告按下和抬起，本身不播放声音。
 ///
 /// 按下调用 [onPressStart]。抬起先调用 [onPressEnd]，再调用 [onPressed]。
 /// 手势取消只调用 [onPressEnd]，不触发 [onPressed]。
 /// 三个回调都可以省略。[label] 既是按钮文字，也是无障碍标签。
+/// [fill] 和 [foreground] 由使用它的游戏传入，控件本身不带颜色。
 class ActionButton extends StatelessWidget {
   const ActionButton({
     super.key,
     required this.label,
+    required this.fill,
+    required this.foreground,
     this.onPressStart,
     this.onPressEnd,
     this.onPressed,
@@ -18,6 +19,12 @@ class ActionButton extends StatelessWidget {
 
   /// 按钮文字，同时作为无障碍标签。
   final String label;
+
+  /// 按钮底色。
+  final Color fill;
+
+  /// 按钮文字颜色。
+  final Color foreground;
 
   /// 手指按下时调用。
   final VoidCallback? onPressStart;
@@ -44,16 +51,16 @@ class ActionButton extends StatelessWidget {
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: LumenPalette.amber,
-              borderRadius: BorderRadius.circular(8),
+              color: fill,
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Center(
                 child: Text(
                   label,
-                  style: const TextStyle(
-                    color: LumenPalette.inkText,
+                  style: TextStyle(
+                    color: foreground,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
