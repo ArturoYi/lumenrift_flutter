@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 
-import '../shell/catalog_page.dart';
-import '../shell/play_page.dart';
-import '../shell/settings_page.dart';
+import 'catalog/catalog_page.dart';
+import 'play/play_page.dart';
+import 'settings/settings_page.dart';
 
 /// 创建壳层路由。
 ///

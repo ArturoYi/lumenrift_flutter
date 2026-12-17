@@ -10,7 +10,13 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Lumenrift-Flutter';
+  String get appTitle => 'PlayDash';
+
+  @override
+  String get splashCaption => '同一束光下的小游戏。';
+
+  @override
+  String get splashEnter => '进入';
 
   @override
   String get catalogEmptyTitle => '还没有游戏';
@@ -71,4 +77,151 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playLoading => '正在准备';
+
+  @override
+  String get catalogFilterEmpty => '这个分类还没有游戏';
+
+  @override
+  String get catalogFacetEmpty => '暂无游戏';
+
+  @override
+  String get catalogAll => '全部';
+
+  @override
+  String get catalogAxisPlay => '玩法';
+
+  @override
+  String get catalogAxisSetting => '题材';
+
+  @override
+  String get catalogAxisAge => '分级';
+
+  @override
+  String get catalogAxisPresentation => '呈现';
+
+  @override
+  String get catalogAxisScale => '规模';
+
+  @override
+  String get catalogAxisOrigin => '地区';
+
+  @override
+  String get catalogAxisNarrative => '叙事';
+
+  @override
+  String get playAction => '动作';
+
+  @override
+  String get playRpg => 'RPG';
+
+  @override
+  String get playStrategy => '策略';
+
+  @override
+  String get playShooter => '射击';
+
+  @override
+  String get playSimulation => '模拟';
+
+  @override
+  String get playPuzzle => '解谜';
+
+  @override
+  String get playSandbox => '沙盒';
+
+  @override
+  String get playFighting => '格斗';
+
+  @override
+  String get playSports => '体育';
+
+  @override
+  String get settingFantasy => '奇幻';
+
+  @override
+  String get settingScience => '科幻';
+
+  @override
+  String get settingHistorical => '历史军事';
+
+  @override
+  String get settingUrban => '都市写实';
+
+  @override
+  String get settingWuxia => '武侠仙侠';
+
+  @override
+  String get settingHorror => '恐怖';
+
+  @override
+  String get settingAnime => '二次元';
+
+  @override
+  String get settingAbstract => '抽象';
+
+  @override
+  String get ageEveryone => '全年龄';
+
+  @override
+  String get age12 => '12+';
+
+  @override
+  String get age16 => '16+';
+
+  @override
+  String get age18 => '18+';
+
+  @override
+  String get present2d => '2D';
+
+  @override
+  String get presentPixel => '像素';
+
+  @override
+  String get present3d => '3D';
+
+  @override
+  String get presentVr => 'VR / AR';
+
+  @override
+  String get presentText => '文字';
+
+  @override
+  String get artFlat => '扁平';
+
+  @override
+  String get artLine => '线描';
+
+  @override
+  String get scaleAaa => '3A';
+
+  @override
+  String get scaleIndie => '独立';
+
+  @override
+  String get scaleCasual => '休闲';
+
+  @override
+  String get originDomestic => '国产';
+
+  @override
+  String get originJapanese => '日系';
+
+  @override
+  String get originWestern => '欧美';
+
+  @override
+  String get narrativeLinear => '线性';
+
+  @override
+  String get narrativeOpen => '开放世界';
+
+  @override
+  String get narrativeRogue => 'Roguelike';
+
+  @override
+  String get narrativeEndless => '无尽';
+
+  @override
+  String get catalogStartGame => '开始游戏';
 }

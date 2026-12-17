@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 
 import '../../platform/audio/audio_manifest.dart';
 import '../engine.dart';
+import '../game_mark.dart';
 import '../game_module.dart';
 import '../game_session.dart';
+import '../game_taxonomy.dart';
 import 'lumen_overlay.dart';
 import 'lumenrift_game.dart';
 import 'rift_theme.dart';
@@ -22,6 +24,22 @@ class RiftModule implements GameModule {
 
   @override
   String get summary => '穿过光隙，接住流萤，躲开裂隙。';
+
+  @override
+  GameMark get mark => GameMark.rift;
+
+  /// 走位躲闪，奇幻场面。线稿平面，全年龄的国产休闲无尽局。
+  @override
+  GameClassification get classification => const GameClassification(
+    play: PlayMechanic.action,
+    setting: GameSetting.fantasy,
+    age: AgeRating.everyone,
+    presentation: GamePresentation.twoD,
+    art: GameArt.line,
+    scale: GameScale.casual,
+    origin: GameOrigin.domestic,
+    narrative: GameNarrative.endless,
+  );
 
   /// 墨底舞台。不跟随应用的浅色或深色。
   @override

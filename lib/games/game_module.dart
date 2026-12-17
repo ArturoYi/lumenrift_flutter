@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../platform/audio/audio_manifest.dart';
+import 'game_mark.dart';
 import 'game_session.dart';
+import 'game_taxonomy.dart';
 
 /// 一款游戏进行中的舞台。只有一套，不跟随应用的浅色或深色。
 ///
@@ -30,8 +32,14 @@ abstract interface class GameModule {
   /// 目录卡片上的名称。
   String get title;
 
-  /// 目录卡片上的一句简介。
+  /// 目录卡片上的一句简介。长按格子时出现。
   String get summary;
+
+  /// 目录格子上的单色标志。
+  GameMark get mark;
+
+  /// 玩法、题材、分级、呈现和规模。玩法是主分类。
+  GameClassification get classification;
 
   /// 进行中的舞台。只有一套，不跟随应用明暗。
   GameStage get stage;

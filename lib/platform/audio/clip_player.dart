@@ -1,6 +1,7 @@
 /// 一条音频通道。
 ///
-/// 正式运行时由壳接到 audioplayers，测试注入不触碰设备的实现。
+/// 正式实现直接封装 flame_audio：背景音乐用 Bgm，音效用 FlameAudio.play。
+/// 游戏侧只依赖 AudioScope，不依赖 Flame。测试注入不触碰设备的实现。
 /// [dispose] 之后不得再调用其他方法。
 abstract interface class ClipPlayer {
   /// 播放 `assets/` 下的 [assetPath]。

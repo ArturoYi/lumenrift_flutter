@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/app_settings.dart';
 import 'audio_manifest.dart';
-import 'audioplayers_clip_player.dart';
 import 'clip_player.dart';
+import 'flame_audio_clip_player.dart';
 
 part 'audio_scope.dart';
 
@@ -19,9 +19,10 @@ class AudioBus with WidgetsBindingObserver {
   /// 绑定 [settings]，并在其变化时刷新当前访问的音量。
   ///
   /// [createPlayer] 供测试注入 [ClipPlayer]。缺省时每个通道创建一个
-  /// [AudioplayersClipPlayer]。构造后还需调用 [attach]，才会收到生命周期。
+  /// [FlameAudioClipPlayer]，由它直接封装 flame_audio。
+  /// 构造后还需调用 [attach]，才会收到生命周期。
   AudioBus(this.settings, {ClipPlayer Function()? createPlayer})
-    : _createPlayer = createPlayer ?? AudioplayersClipPlayer.new {
+    : _createPlayer = createPlayer ?? FlameAudioClipPlayer.new {
     settings.addListener(_onSettings);
   }
 

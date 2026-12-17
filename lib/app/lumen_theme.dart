@@ -5,8 +5,8 @@ import '../theme/lumen_shell.dart';
 /// 按 [brightness] 构建应用壳层的浅色或深色主题。
 ///
 /// 表面色来自 [LumenShell]，字级由 [LumenText] 按这套表面色生成。
-/// 两套都锁在同一琥珀色相。深色用墨底和羊皮纸字，浅色用纸色底和墨色字。
-/// 浅色的主色改用深琥珀，压在纸色上仍能辨认。
+/// 两套都从紫和天蓝来。深色用夜色底和冷白字，浅色用纸色底和墨色字。
+/// 浅色的主色改用深紫，压在纸色上仍能辨认。深色主色用天蓝。
 /// 游戏不读这份主题，各自定义一套颜色。
 ThemeData buildLumenTheme(Brightness brightness) {
   final shell = LumenShell.of(brightness);

@@ -1,4 +1,4 @@
-# Lumenrift-Flutter
+# PlayDash
 
 多平台游戏合集。壳负责目录、路由、主题、语言和音频；每款游戏是一个模块。
 

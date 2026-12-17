@@ -7,38 +7,44 @@ import 'dart:ui';
 /// 不跟随这里的明暗切换。
 abstract final class LumenPalette {
   /// 深色页底。
-  static const ink = Color(0xFF100E0C);
+  static const ink = Color(0xFF070B16);
 
-  /// 主色。深色按钮和深色滑条用它。
-  static const amber = Color(0xFFE6B15A);
+  /// 品牌紫。浅色强调容器，以及标志的左侧面。
+  static const violet = Color(0xFF8973FE);
 
-  /// 深琥珀。浅色里压在纸色上仍能辨认的主色。
-  static const amberDeep = Color(0xFF8A5A22);
+  /// 浅色主色。同一紫相压暗，白字压在上面仍能辨认。
+  static const violetDeep = Color(0xFF7458F0);
+
+  /// 品牌天蓝。深色主色，以及标志的右侧受光面。
+  static const sky = Color(0xFF84BAFE);
 
   /// 深色标题和正文。
-  static const parchment = Color(0xFFF3E6C8);
+  static const frost = Color(0xFFF4F7FF);
 
   /// 深色次要说明。
-  static const mist = Color(0xFFB7A892);
+  static const mist = Color(0xFF9AA8C7);
 
-  /// 浅色标题和正文，也是铺在琥珀底上的深色字。
-  static const inkText = Color(0xFF1A140C);
+  /// 浅色标题和正文，也是铺在天蓝底上的深色字。
+  static const inkText = Color(0xFF1A1C2E);
 
   /// 浅色页底。
-  static const paper = Color(0xFFF6F1E6);
+  static const paper = Color(0xFFF5F7FB);
 
   /// 浅色卡片底。
-  static const paperCard = Color(0xFFFFFBF4);
+  static const paperCard = Color(0xFFFFFFFF);
 
   /// 浅色卡片边线。
-  static const paperLine = Color(0xFFB18743);
+  static const paperLine = Color(0xFFD5DDF0);
 
   /// 浅色次要说明。
-  static const inkMist = Color(0xFF5C5146);
+  static const inkMist = Color(0xFF5E667A);
 
   /// 浅色滑条未激活轨道，以及浅色开关的未选轨道。
-  static const amberWash = Color(0xFFD9B57B);
+  static const wash = Color(0xFFE4E7F4);
 
-  /// 滑条按下时的涟漪，低透明度琥珀。
-  static const amberLine = Color(0x33E6B15A);
+  /// 深色滑条未激活轨道。
+  static const nightTrack = Color(0xFF243044);
+
+  /// 滑条按下时的涟漪，低透明度紫。
+  static const violetLine = Color(0x338973FE);
 }

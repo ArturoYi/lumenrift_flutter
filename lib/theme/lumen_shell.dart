@@ -23,38 +23,38 @@ class LumenShell {
     this.onPrimaryContainer,
   });
 
-  /// 种子色。两套壳层都从这一琥珀生成未单独指定的角色。
-  static const seed = LumenPalette.amber;
+  /// 种子色。两套壳层都从这一紫生成未单独指定的角色。
+  static const seed = LumenPalette.violet;
 
   /// 滑条按下时的涟漪。
-  static const sliderOverlay = LumenPalette.amberLine;
+  static const sliderOverlay = LumenPalette.violetLine;
 
-  /// 纸色壳层。主色用深琥珀，压在纸色上仍能辨认。
+  /// 纸色壳层。主色用深紫，压在纸色上仍能辨认。
   static const light = LumenShell(
     surface: LumenPalette.paper,
     onSurface: LumenPalette.inkText,
     caption: LumenPalette.inkMist,
-    primary: LumenPalette.amberDeep,
+    primary: LumenPalette.violetDeep,
     onPrimary: LumenPalette.paper,
     card: LumenPalette.paperCard,
     cardBorder: LumenPalette.paperLine,
-    track: LumenPalette.amberWash,
-    outline: LumenPalette.amberDeep,
-    highest: LumenPalette.amberWash,
-    primaryContainer: LumenPalette.amber,
+    track: LumenPalette.wash,
+    outline: LumenPalette.violetDeep,
+    highest: LumenPalette.wash,
+    primaryContainer: LumenPalette.violet,
     onPrimaryContainer: LumenPalette.inkText,
   );
 
-  /// 墨色壳层。卡片只铺一层很淡的琥珀，边线不占宽度。
+  /// 夜色壳层。主色用天蓝，卡片只铺一层很淡的紫，边线不占宽度。
   static final dark = LumenShell(
     surface: LumenPalette.ink,
-    onSurface: LumenPalette.parchment,
+    onSurface: LumenPalette.frost,
     caption: LumenPalette.mist,
-    primary: LumenPalette.amber,
-    onPrimary: LumenPalette.inkText,
-    card: LumenPalette.amber.withValues(alpha: 0.08),
+    primary: LumenPalette.sky,
+    onPrimary: LumenPalette.ink,
+    card: LumenPalette.violet.withValues(alpha: 0.10),
     cardBorder: const Color(0x00000000),
-    track: LumenPalette.amberDeep,
+    track: LumenPalette.nightTrack,
   );
 
   /// 按明暗取壳层。深色用 [dark]，其余用 [light]。
@@ -92,7 +92,7 @@ class LumenShell {
   /// 浅色开关的未选轨道。深色留空。
   final Color? highest;
 
-  /// 浅色里比主色更亮的琥珀容器。深色留空。
+  /// 浅色里比主色更亮的紫容器。深色留空。
   final Color? primaryContainer;
 
   /// 铺在 [primaryContainer] 上的字。深色留空。
